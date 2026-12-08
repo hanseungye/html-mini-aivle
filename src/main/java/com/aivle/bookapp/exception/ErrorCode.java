@@ -299,14 +299,78 @@ public enum ErrorCode {
     // 502 Bad Gateway
     // 카카오 도서 검색 또는 OpenAI 이미지 생성 등
     // 외부 API 호출에 실패한 경우
-    EXTERNAL_API_ERROR(
+        EXTERNAL_API_ERROR(
             HttpStatus.BAD_GATEWAY,
             "외부 도서 검색 서비스 호출에 실패했습니다."
+    ),
+
+        // ==================================================
+    // 08. MEMBER / AUTH - 회원 및 인증 관련 오류
+    // ==================================================
+
+    // 401 - 미로그인 상태
+    UNAUTHORIZED(
+            HttpStatus.UNAUTHORIZED,
+            "로그인이 필요합니다."
+    ),
+
+    // 403 - 허용되지 않은 요청 출처
+    INVALID_ORIGIN(
+            HttpStatus.FORBIDDEN,
+            "허용되지 않은 요청 출처입니다."
+    ),
+
+    // 409 - 데이터베이스 제약조건 위반
+    DATA_INTEGRITY_CONFLICT(
+            HttpStatus.CONFLICT,
+            "데이터 제약조건에 위배되는 요청입니다."
+    ),
+
+    // 400 - 이메일 유효성 검증 실패
+    INVALID_EMAIL(
+            HttpStatus.BAD_REQUEST,
+            "올바른 이메일을 입력해 주세요."
+    ),
+
+    // 400 - 비밀번호 유효성 검증 실패
+    INVALID_PASSWORD(
+            HttpStatus.BAD_REQUEST,
+            "올바른 비밀번호를 입력해 주세요."
+    ),
+
+    // 400 - 닉네임 유효성 검증 실패
+    INVALID_NICKNAME(
+            HttpStatus.BAD_REQUEST,
+            "닉네임은 1~20자로 입력해야 합니다."
+    ),
+
+    // 401 - 로그인 실패
+    LOGIN_FAILED(
+            HttpStatus.UNAUTHORIZED,
+            "이메일 또는 비밀번호가 올바르지 않습니다."
+    ),
+
+    // 409 - 이메일 중복 가입
+    DUPLICATE_EMAIL(
+            HttpStatus.CONFLICT,
+            "이미 사용 중인 이메일입니다."
+    ),
+
+    // 403 - 접근 권한 부족
+    FORBIDDEN(
+            HttpStatus.FORBIDDEN,
+            "접근 권한이 없습니다."
+    ),
+
+    // 404 - 회원 조회 실패
+    MEMBER_NOT_FOUND(
+            HttpStatus.NOT_FOUND,
+            "존재하지 않는 회원입니다."
     );
 
 
     // ==================================================
-    // 08. 필드 및 생성자
+    // 09. 필드 및 생성자
     // ==================================================
 
     // HTTP 응답 상태 코드
